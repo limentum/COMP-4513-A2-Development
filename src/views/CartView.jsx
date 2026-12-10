@@ -36,12 +36,21 @@ function CartView({ cartItems, onUpdateQuantity, onRemoveItem, onCheckout }) {
     FREE_SHIPPING_THRESHOLD - summary.merchandise,
   );
 
-  const handleConfirmDelete = () => {
+  function handleConfirmDelete() {
     if (itemToDelete) {
       onRemoveItem(itemToDelete.id);
       setItemToDelete(null);
     }
-  };
+  }
+
+  let shippingNote;
+  if (isEmpty) {
+    shippingNote = 'Shipping options are disabled while your cart is empty.';
+  } else if (summary.isFreeShipping) {
+    shippingNote = 'Your order qualifies for free shipping (merchandise over $500).';
+  } else {
+    shippingNote = `Add more than ${formatCurrency(amountRemainingForFreeShipping)} in merchandise to unlock free shipping over $500.`;
+  }
 
   return (
     <Container className="py-4">
@@ -171,13 +180,7 @@ function CartView({ cartItems, onUpdateQuantity, onRemoveItem, onCheckout }) {
                 </Form.Select>
               </Form.Group>
 
-              <p className="small text-muted mb-0">
-                {isEmpty
-                  ? 'Shipping options are disabled while your cart is empty.'
-                  : summary.isFreeShipping
-                    ? 'Your order qualifies for free shipping (merchandise over $500).'
-                    : `Add more than ${formatCurrency(amountRemainingForFreeShipping)} in merchandise to unlock free shipping over $500.`}
-              </p>
+              <p className="small text-muted mb-0">{shippingNote}</p>
             </Card.Body>
           </Card>
         </Col>

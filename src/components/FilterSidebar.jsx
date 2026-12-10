@@ -24,21 +24,21 @@ function FilterSidebar({
   activeFilterCount,
 }) {
   /* Toggle a category or rating item in its filter array */
-  const toggleFilterItem = (key, value) => {
+  function toggleFilterItem(key, value) {
     const current = filters[key];
     const next = current.includes(value)
       ? current.filter((item) => item !== value)
       : [...current, value];
     onFilterChange({ [key]: next });
-  };
+  }
 
   /* Handle price filter */
-  const handlePriceValueChange = (enabledKey, valueKey, nextVal) => {
+  function handlePriceValueChange(enabledKey, valueKey, nextVal) {
     onFilterChange({
       [valueKey]: nextVal,
       [enabledKey]: nextVal !== '',
     });
-  };
+  }
 
   // Render the filter sidebar
   return (

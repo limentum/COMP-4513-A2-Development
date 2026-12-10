@@ -115,6 +115,7 @@ function App() {
     addToast('Added to Cart', `${safeQty} × "${product.title}" added to your cart.`, 'success');
   }
 
+  // Update the quantity of a product in the cart
   function handleUpdateQuantity(productId, nextQuantity) {
     const safeQty = Math.max(1, Math.floor(Number(nextQuantity) || 1));
     setCartItems((prev) =>
@@ -122,6 +123,7 @@ function App() {
     );
   }
 
+  // Remove a product from the cart
   function handleRemoveItem(productId) {
     const target = cartItems.find((item) => item.id === productId);
     setCartItems((prev) => prev.filter((item) => item.id !== productId));
@@ -130,6 +132,7 @@ function App() {
     }
   }
 
+  // Clear the cart and show a success toast, then redirect to home
   function handleCheckout() {
     setCartItems([]);
     addToast(
@@ -144,6 +147,7 @@ function App() {
     setFetchAttempt((count) => count + 1);
   }
 
+  // Render the catalog view
   function renderCatalogView(view) {
     if (loading) {
       return (

@@ -44,18 +44,18 @@ function BrowseView({ products, onAddToCart }) {
   const categorySet = new Set(products.map((product) => product.category));
   const categories = Array.from(categorySet).sort((a, b) => a.localeCompare(b));
 
-  const handleFilterChange = (patch) => {
+  function handleFilterChange(patch) {
     setFilters((prev) => ({ ...prev, ...patch }));
     setCurrentPage(1);
-  };
+  }
 
-  const handleClearFilters = () => {
+  function handleClearFilters() {
     setFilters(DEFAULT_FILTERS);
     setCurrentPage(1);
     if (searchParams.has('category')) {
       setSearchParams({});
     }
-  };
+  }
 
   const query = filters.nameQuery.trim().toLowerCase();
   const hasUnder =
@@ -108,9 +108,13 @@ function BrowseView({ products, onAddToCart }) {
   } else if (sortBy === 'price-desc') {
     sortedProducts.sort((a, b) => b.price - a.price);
   } else if (sortBy === 'category') {
-    sortedProducts.sort(
-      (a, b) => a.category.localeCompare(b.category) || a.title.localeCompare(b.title),
-    );
+    sortedProducts.sort((a, b) => {
+      const categoryCompare = a.category.localeCompare(b.category);
+      if (categoryCompare !== 0) {
+        return categoryCompare;
+      }
+      return a.title.localeCompare(b.title);
+    });
   } else {
     sortedProducts.sort((a, b) => a.title.localeCompare(b.title));
   }
@@ -121,10 +125,10 @@ function BrowseView({ products, onAddToCart }) {
   const startIndex = (safePage - 1) * ITEMS_PER_PAGE;
   const pagedProducts = sortedProducts.slice(startIndex, startIndex + ITEMS_PER_PAGE);
 
-  const handlePageChange = (nextPage) => {
+  function handlePageChange(nextPage) {
     setCurrentPage(nextPage);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  }
 
   const startItem = sortedProducts.length === 0 ? 0 : startIndex + 1;
   const endItem = Math.min(safePage * ITEMS_PER_PAGE, sortedProducts.length);

@@ -51,18 +51,21 @@ function ProductView({ products, onAddToCart }) {
     );
   }
 
-  const displayImage = selectedImage || product.images?.[0] || product.thumbnail;
+  const firstImage =
+    product.images && product.images.length > 0 ? product.images[0] : product.thumbnail;
+  const displayImage = selectedImage || firstImage;
   const isOutOfStock = product.stock <= 0 || product.availabilityStatus === 'Out of Stock';
-  const stockBadgeVariant = isOutOfStock
-    ? 'danger'
-    : product.availabilityStatus === 'Low Stock'
-      ? 'warning'
-      : 'success';
+  let stockBadgeVariant = 'success';
+  if (isOutOfStock) {
+    stockBadgeVariant = 'danger';
+  } else if (product.availabilityStatus === 'Low Stock') {
+    stockBadgeVariant = 'warning';
+  }
 
-  const handleAddSubmit = (e) => {
+  function handleAddSubmit(e) {
     e.preventDefault();
     onAddToCart(product, quantity);
-  };
+  }
 
   return (
     <Container className="py-4">
@@ -88,7 +91,7 @@ function ProductView({ products, onAddToCart }) {
           </button>
           <div className="small text-muted text-center mt-1">Click image to enlarge</div>
 
-          {product.images?.length > 1 && (
+          {product.images && product.images.length > 1 && (
             <div className="d-flex flex-wrap gap-2 mt-3">
               {product.images.map((imgUrl, index) => (
                 <button
@@ -127,7 +130,7 @@ function ProductView({ products, onAddToCart }) {
             <span className="small text-muted">SKU: {product.sku || 'N/A'}</span>
           </div>
 
-          {product.tags?.length > 0 && (
+          {product.tags && product.tags.length > 0 && (
             <div className="d-flex flex-wrap gap-2 mb-3">
               {product.tags.map((tag) => (
                 <Badge key={tag} pill bg="light" text="dark" className="border fw-normal">
@@ -208,7 +211,7 @@ function ProductView({ products, onAddToCart }) {
               </tr>
               <tr>
                 <th>Minimum Order Quantity</th>
-                <td>{product.minimumOrderQuantity ?? 1}</td>
+                <td>{product.minimumOrderQuantity || 1}</td>
               </tr>
             </tbody>
           </Table>

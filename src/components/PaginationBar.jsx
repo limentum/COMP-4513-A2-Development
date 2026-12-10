@@ -16,7 +16,10 @@ function PaginationBar({ currentPage, totalPages, onPageChange }) {
     return null;
   }
 
-  const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
+  const pages = [];
+  for (let i = 1; i <= totalPages; i++) {
+    pages.push(i);
+  }
 
   return (
     <div className="d-flex justify-content-center mt-4">
