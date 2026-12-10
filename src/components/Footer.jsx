@@ -23,7 +23,6 @@ function Footer({ onOpenAbout }) {
             </div>
           </Col>
 
-          /* Footer Navigation */
           <Col md={4}>
             <div className="d-flex flex-wrap gap-3 small">
               <Link to="/">Home</Link>
@@ -31,8 +30,7 @@ function Footer({ onOpenAbout }) {
               <Link to="/cart">Cart</Link>
               <button
                 type="button"
-                className="btn btn-link p-0 small text-decoration-none"
-                style={{ color: '#e2e8f0' }}
+                className="p-0 border-0 bg-transparent"
                 onClick={onOpenAbout}
               >
                 About Us
@@ -40,7 +38,6 @@ function Footer({ onOpenAbout }) {
             </div>
           </Col>
 
-          /* GitHub link */
           <Col md={3} className="text-md-end small">
             <a
               href="https://github.com/limentum/COMP-4513-A2-Development"

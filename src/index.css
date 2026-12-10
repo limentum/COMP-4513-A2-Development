@@ -126,12 +126,14 @@ body {
   color: #cbd5e1;
 }
 
-.app-footer a {
+.app-footer a,
+.app-footer button {
   color: #e2e8f0;
   text-decoration: none;
 }
 
-.app-footer a:hover {
+.app-footer a:hover,
+.app-footer button:hover {
   color: #ffffff;
   text-decoration: underline;
 }
