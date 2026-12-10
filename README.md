@@ -4,7 +4,7 @@
 
 A single-page React e-commerce site built with Vite, React Bootstrap/Bootstrap 5, and React Router, powered by the [DummyJSON Products API](https://dummyjson.com/docs/products), as well as [GitHub Pages](https://pages.github.com/).
 
-Site URL: [https://projects.limentum.com/COMP-4513-A2-Production/](https://projects.limentum.com/COMP-4513-A2-Production/)
+**Site URL**: [https://projects.limentum.com/COMP-4513-A2-Production/](https://projects.limentum.com/COMP-4513-A2-Production/)
 
 ## Features
 
