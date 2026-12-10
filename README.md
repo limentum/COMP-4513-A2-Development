@@ -1,6 +1,10 @@
 # Northstar Goods — COMP 4513 Assignment #2
 
-A single-page React e-commerce storefront built with Vite, React Bootstrap, and React Router, powered by the [DummyJSON Products API](https://dummyjson.com/docs/products).
+**Note**: I initially had a combined repo, before I realized the project had to be split into a "Development" and "Production" repo. I have since arranged everything correctly, and the production repo can found at: [https://github.com/limentum/COMP-4513-A2-Production](https://github.com/limentum/COMP-4513-A2-Production)
+
+A single-page React e-commerce storefront built with Vite, React Bootstrap, and React Router, powered by the [DummyJSON Products API](https://dummyjson.com/docs/products), as well as [GitHub Pages](https://pages.github.com/).
+
+Site URL: *to be added*
 
 ## Features
 
@@ -10,6 +14,7 @@ A single-page React e-commerce storefront built with Vite, React Bootstrap, and 
 - **Single Product View (`/product/:id`)** - Breadcrumb navigation, image enlarges when clicked, SKU, star ratings, stock status, quantity selector with toast notification, and tabbed Specifications/Reviews under seperate tabs.
 - **Shopping Cart View (`/cart`)** - Cart persists in `localStorage`, confirmation dialogue before items delete, shipping method (`Standard`, `Express`, `Priority`) and destination (`Canada`, `United States`, `International`) selectors, free shipping over `$500`, `5%` tax for Canada only, and a basic checkout flow.
 - **About Us Modal** - Project summary, tech used, author/repo links.
+- Added decent ARIA accessibility, since I've messed around with it before in personal projects, and it's good practice.
 
 ## File Structure
 
