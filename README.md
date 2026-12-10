@@ -2,14 +2,14 @@
 
 **Note**: I initially had a combined repo, before I realized the project had to be split into a "Development" and "Production" repo. I have since arranged everything correctly, and the production repo can found at: [https://github.com/limentum/COMP-4513-A2-Production](https://github.com/limentum/COMP-4513-A2-Production)
 
-A single-page React e-commerce storefront built with Vite, React Bootstrap, and React Router, powered by the [DummyJSON Products API](https://dummyjson.com/docs/products), as well as [GitHub Pages](https://pages.github.com/).
+A single-page React e-commerce site built with Vite, React Bootstrap/Bootstrap 5, and React Router, powered by the [DummyJSON Products API](https://dummyjson.com/docs/products), as well as [GitHub Pages](https://pages.github.com/).
 
-Site URL: *to be added*
+Site URL: [https://projects.limentum.com/COMP-4513-A2-Production/](https://projects.limentum.com/COMP-4513-A2-Production/)
 
 ## Features
 
 - Navigation across all views (`Home`, `Browse`, `About`, `Cart` with live item count badge) and repository link in the footer.
-- Storefront banner with spotlight product, store highlights, top-rated featured products, and quick category shortcuts.
+- Storefront banner, top-rated featured products, and quick category shortcuts.
 - **Browse View (`/browse`)** - Filters for Name, Category (taken from `Set`), Rating (1–5 stars), and Price (`Under` / `Over`), sorting (`Product Name`, `Price`, `Category`) without resetting filters, `Clear All` action, and splits products into pages.
 - **Single Product View (`/product/:id`)** - Breadcrumb navigation, image enlarges when clicked, SKU, star ratings, stock status, quantity selector with toast notification, and tabbed Specifications/Reviews under seperate tabs.
 - **Shopping Cart View (`/cart`)** - Cart persists in `localStorage`, confirmation dialogue before items delete, shipping method (`Standard`, `Express`, `Priority`) and destination (`Canada`, `United States`, `International`) selectors, free shipping over `$500`, `5%` tax for Canada only, and a basic checkout flow.
