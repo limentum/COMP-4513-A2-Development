@@ -87,7 +87,7 @@ function HomeView({ products, loading, error, onRetry, onAddToCart }) {
 
           {heroSpotlight && (
             <Col lg={5}>
-              <div className="hero-preview-card p-3 p-md-4">
+              <div className="bg-white text-dark rounded-4 shadow p-3 p-md-4">
                 <div className="d-flex justify-content-between align-items-center mb-2">
                   <Badge bg="warning" text="dark">
                     Top Rated Spotlight
