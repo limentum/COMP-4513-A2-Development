@@ -48,5 +48,5 @@ src/
 
 - [DummyJSON Products API](https://dummyjson.com/docs/products) (`https://dummyjson.com/products?limit=100`)
 - [React Bootstrap](https://react-bootstrap.netlify.app/) & [Bootstrap 5](https://getbootstrap.com/)
-- **Routing**: [React Router](https://reactrouter.com/) (`HashRouter`)
+- Routing: [React Router](https://reactrouter.com/) (`HashRouter`)
 - **AI Use**: While I wanted to keep most of my code hand-written, I used Gemini for assistance/guidance with Bootstrap 5. I had previous Bootstrap experience for personal projects, but still felt pretty rusty with the framework.
