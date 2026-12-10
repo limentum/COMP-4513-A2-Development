@@ -17,7 +17,7 @@ function LoadingSpinner({ message = 'Loading products...' }) {
       role="status"
       aria-live="polite"
     >
-      <Spinner animation="border" variant="primary" style={{ width: '2.75rem', height: '2.75rem' }} />
+      <Spinner animation="border" variant="primary" />
       <p className="mt-3 text-muted fw-medium mb-0">{message}</p>
     </div>
   );
