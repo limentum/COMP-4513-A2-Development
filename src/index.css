@@ -1,0 +1,137 @@
+/**
+ * Minimal custom styles layered on top of Bootstrap.
+ */
+
+body {
+  background-color: #f8f9fb;
+  color: #111827;
+  font-family: 'Inter', system-ui, 'Segoe UI', sans-serif;
+}
+
+.app-navbar,
+.app-footer {
+  background-color: #0f172a;
+}
+
+.hero-banner {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #312e81 100%);
+  color: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+}
+
+.product-card,
+.category-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  background-color: #ffffff;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.product-card:hover,
+.category-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+.category-card {
+  color: #111827;
+  text-decoration: none;
+}
+
+.category-card:hover,
+.product-title-link:hover {
+  color: #4f46e5;
+}
+
+.product-thumb-wrap,
+.product-detail-img-wrap {
+  background-color: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-thumb-wrap {
+  height: 200px;
+  padding: 1rem;
+  border-radius: 0.75rem 0.75rem 0 0;
+}
+
+.product-thumb-wrap.featured-thumb {
+  height: 230px;
+}
+
+.product-detail-img-wrap {
+  min-height: 360px;
+  padding: 1.5rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.875rem;
+  cursor: zoom-in;
+  position: relative;
+}
+
+.product-thumb-img,
+.product-detail-img,
+.product-thumb-btn img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.product-detail-img {
+  max-height: 340px;
+}
+
+.product-title-link {
+  color: #111827;
+  text-decoration: none;
+}
+
+@media (min-width: 992px) {
+  .filter-sidebar-sticky {
+    position: sticky;
+    top: 84px;
+  }
+}
+
+.product-thumb-btn {
+  width: 64px;
+  height: 64px;
+  padding: 4px;
+  border-radius: 0.5rem;
+  border: 2px solid #e5e7eb;
+  background-color: #f3f4f6;
+}
+
+.product-thumb-btn.active {
+  border-color: #4f46e5;
+}
+
+.reviews-scroll {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.cart-thumb {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  background-color: #f3f4f6;
+  border-radius: 0.5rem;
+  padding: 4px;
+}
+
+.app-footer {
+  color: #cbd5e1;
+}
+
+.app-footer a {
+  color: #e2e8f0;
+  text-decoration: none;
+}
+
+.app-footer a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
