@@ -27,7 +27,7 @@ function StarRating({ rating, showValue = false, size = 16 }) {
         {[1, 2, 3, 4, 5].map((starIndex) => {
           const isFilled = starIndex <= rounded;
           return (
-            <span key={starIndex} style={{ color: isFilled ? '#f59e0b' : '#d1d5db' }}>
+            <span key={starIndex} className={isFilled ? 'text-warning' : 'text-secondary opacity-50'}>
               {isFilled ? '★' : '☆'}
             </span>
           );
