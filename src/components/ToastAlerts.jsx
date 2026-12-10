@@ -21,7 +21,7 @@ function ToastAlerts({ toasts, onClose }) {
           onClose={() => onClose(toast.id)}
           delay={3200}
           autohide
-          className="text-white shadow"
+          className="text-white"
         >
           <Toast.Header closeButton>
             <strong className="me-auto">{toast.title}</strong>
