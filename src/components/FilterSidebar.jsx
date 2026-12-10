@@ -51,7 +51,7 @@ function FilterSidebar({
 
   // Render the filter sidebar
   return (
-    <aside className="filter-sidebar-sticky bg-white border rounded-3 p-3 shadow-sm">
+    <aside className="border rounded p-3 bg-white">
       <div className="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
         <h2 className="h5 fw-bold mb-0">Filter</h2>
         {activeFilterCount > 0 && (
