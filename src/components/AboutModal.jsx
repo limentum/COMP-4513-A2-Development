@@ -29,9 +29,9 @@ function AboutModal({ show, onHide }) {
         </Modal.Title>
       </Modal.Header>
 
-      <Modal.Body className="p-4">
+      <Modal.Body>
         <section className="mb-4">
-          <h6 className="text-uppercase text-muted small fw-bold mb-2">Project Overview</h6>
+          <h6 className="fw-semibold mb-2">Project Overview</h6>
           <p className="mb-0 text-body">
             Northstar Goods is a single-page e-commerce storefront built for{' '}
             <strong>COMP 4513 — Assignment #2</strong>. It retrieves 100 products from the
@@ -42,44 +42,40 @@ function AboutModal({ show, onHide }) {
         </section>
 
         <section className="mb-4">
-          <h6 className="text-uppercase text-muted small fw-bold mb-2">Technologies Used</h6>
+          <h6 className="fw-semibold mb-2">Technologies Used</h6>
           <div className="d-flex flex-wrap gap-2">
             {TECH_STACK.map((tech) => (
-              <Badge key={tech} bg="light" text="dark" className="border px-3 py-2 fw-medium">
+              <Badge key={tech} bg="secondary" className="fw-normal">
                 {tech}
               </Badge>
             ))}
           </div>
         </section>
 
-        <Row className="g-3 mb-4">
+        <Row className="g-3 mb-3">
           <Col sm={6}>
-            <div className="p-3 rounded bg-light border h-100">
-              <h6 className="text-uppercase text-muted small fw-bold mb-1">Developer</h6>
-              <p className="mb-0 fw-semibold">Owen Farmer (201733344)</p>
-              <p className="mb-0 small text-muted">COMP 4513</p>
-            </div>
+            <h6 className="fw-semibold mb-1">Developer</h6>
+            <p className="mb-0">Owen Farmer (201733344)</p>
+            <p className="mb-0 small text-muted">COMP 4513</p>
           </Col>
           <Col sm={6}>
-            <div className="p-3 rounded bg-light border h-100">
-              <h6 className="text-uppercase text-muted small fw-bold mb-1">Source Code</h6>
-              <a
-                href="https://github.com/limentum/COMP-4513-A2-Development"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="fw-semibold text-decoration-none"
-              >
-                github.com/limentum/COMP-4513-A2-Development
-              </a>
-              <p className="mb-0 small text-muted mt-1">Hosted via GitHub Pages</p>
-            </div>
+            <h6 className="fw-semibold mb-1">Source Code</h6>
+            <a
+              href="https://github.com/limentum/COMP-4513-A2-Development"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-decoration-none"
+            >
+              github.com/limentum/COMP-4513-A2-Development
+            </a>
+            <p className="mb-0 small text-muted mt-1">Hosted via GitHub Pages</p>
           </Col>
         </Row>
 
-        <section className="p-3 rounded border bg-white">
-          <h6 className="text-uppercase text-muted small fw-bold mb-2">
-            Credits &amp; Attribution
-          </h6>
+        <hr />
+
+        <section>
+          <h6 className="fw-semibold mb-2">Credits &amp; Attribution</h6>
           <ul className="small text-muted mb-0 ps-3">
             <li>
               Product catalog data and images provided by{' '}
