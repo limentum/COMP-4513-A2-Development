@@ -39,7 +39,7 @@ function HomeView({ products, onAddToCart }) {
           Great products delivered right to your door.
         </h1>
         <p className="lead text-muted mb-4">
-          Explore hand-picked items with transparent pricing and instant cart management.
+          A delightful little product site, with clear prices and simple checkout.
         </p>
         <div className="d-flex flex-wrap gap-2">
           <Button as={Link} to="/browse" variant="primary">

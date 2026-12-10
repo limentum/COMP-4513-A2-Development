@@ -8,8 +8,7 @@ import { Button, Modal } from 'react-bootstrap';
 const TECH_STACK = [
   'React 19',
   'Vite',
-  'React Bootstrap',
-  'Bootstrap 5',
+  'React Bootstrap/Bootstrap 5',
   'React Router (HashRouter)',
   'DummyJSON API',
 ];
@@ -83,6 +82,12 @@ function AboutModal({ show, onHide }) {
               React Bootstrap
             </a>{' '}
             and Bootstrap 5.
+          </li>
+          <li>
+            <strong>AI Use</strong>: While I wanted to keep most of my code hand-written,
+            I used Gemini for assistance/guidance with Bootstrap 5.
+            I had previous Bootstrap experience for personal projects,
+            but still felt pretty rusty with the framework.
           </li>
         </ul>
       </Modal.Body>
