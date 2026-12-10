@@ -3,7 +3,7 @@
  * Modal dialog displaying project overview, stack, author info, repo link, and attributions.
  */
 
-import { Badge, Button, Col, Modal, Row } from 'react-bootstrap';
+import { Button, Modal } from 'react-bootstrap';
 
 const TECH_STACK = [
   'React 19',
@@ -22,85 +22,69 @@ const TECH_STACK = [
  */
 function AboutModal({ show, onHide }) {
   return (
-    <Modal show={show} onHide={onHide} centered size="lg" aria-labelledby="about-modal-title">
+    <Modal show={show} onHide={onHide} centered aria-labelledby="about-modal-title">
       <Modal.Header closeButton>
-        <Modal.Title id="about-modal-title" className="fw-bold">
+        <Modal.Title id="about-modal-title">
           About Northstar Goods
         </Modal.Title>
       </Modal.Header>
 
       <Modal.Body>
-        <section className="mb-4">
-          <h6 className="fw-semibold mb-2">Project Overview</h6>
-          <p className="mb-0 text-body">
-            Northstar Goods is a single-page e-commerce storefront built for{' '}
-            <strong>COMP 4513 — Assignment #2</strong>. It retrieves 100 products from the
-            DummyJSON Products API and supports filtering, sorting, product details,
-            and a persistent shopping cart backed by{' '}
-            <code>localStorage</code>.
-          </p>
-        </section>
+        <h6>Project Overview</h6>
+        <p>
+          Northstar Goods is a single-page e-commerce storefront built for{' '}
+          <strong>COMP 4513 — Assignment #2</strong>. It retrieves 100 products from the
+          DummyJSON Products API and supports filtering, sorting, product details,
+          and a persistent shopping cart backed by localStorage.
+        </p>
 
-        <section className="mb-4">
-          <h6 className="fw-semibold mb-2">Technologies Used</h6>
-          <div className="d-flex flex-wrap gap-2">
-            {TECH_STACK.map((tech) => (
-              <Badge key={tech} bg="secondary" className="fw-normal">
-                {tech}
-              </Badge>
-            ))}
-          </div>
-        </section>
+        <h6>Technologies Used</h6>
+        <ul>
+          {TECH_STACK.map((tech) => (
+            <li key={tech}>{tech}</li>
+          ))}
+        </ul>
 
-        <Row className="g-3 mb-3">
-          <Col sm={6}>
-            <h6 className="fw-semibold mb-1">Developer</h6>
-            <p className="mb-0">Owen Farmer (201733344)</p>
-            <p className="mb-0 small text-muted">COMP 4513</p>
-          </Col>
-          <Col sm={6}>
-            <h6 className="fw-semibold mb-1">Source Code</h6>
+        <h6>Developer</h6>
+        <p>Owen Farmer (201733344) — COMP 4513</p>
+
+        <h6>Source Code</h6>
+        <p>
+          <a
+            href="https://github.com/limentum/COMP-4513-A2-Development"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            github.com/limentum/COMP-4513-A2-Development
+          </a>{' '}
+          (Hosted via GitHub Pages)
+        </p>
+
+        <h6>Credits &amp; Attribution</h6>
+        <ul className="mb-0">
+          <li>
+            Product catalog data and images provided by{' '}
             <a
-              href="https://github.com/limentum/COMP-4513-A2-Development"
+              href="https://dummyjson.com/docs/products"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-decoration-none"
             >
-              github.com/limentum/COMP-4513-A2-Development
+              DummyJSON Products API
             </a>
-            <p className="mb-0 small text-muted mt-1">Hosted via GitHub Pages</p>
-          </Col>
-        </Row>
-
-        <hr />
-
-        <section>
-          <h6 className="fw-semibold mb-2">Credits &amp; Attribution</h6>
-          <ul className="small text-muted mb-0 ps-3">
-            <li>
-              Product catalog data and images provided by{' '}
-              <a
-                href="https://dummyjson.com/docs/products"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                DummyJSON Products API
-              </a>
-              .
-            </li>
-            <li>
-              UI components built with{' '}
-              <a
-                href="https://react-bootstrap.netlify.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                React Bootstrap
-              </a>{' '}
-              and Bootstrap 5.
-            </li>
-          </ul>
-        </section>
+            .
+          </li>
+          <li>
+            UI components built with{' '}
+            <a
+              href="https://react-bootstrap.netlify.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              React Bootstrap
+            </a>{' '}
+            and Bootstrap 5.
+          </li>
+        </ul>
       </Modal.Body>
 
       <Modal.Footer>
