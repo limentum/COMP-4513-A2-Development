@@ -61,11 +61,10 @@ function HomeView({ products, loading, error, onRetry, onAddToCart }) {
     <Container className="py-4 py-md-5">
       <section className="bg-light border rounded-3 p-4 p-md-5 mb-5">
         <h1 className="display-6 fw-bold mb-2">
-          Thoughtful products, delivered right to your door.
+          Great products delivered right to your door.
         </h1>
         <p className="lead text-muted mb-4">
-          Explore 100 hand-picked items across electronics, home decor, beauty, fragrances,
-          and daily staples with transparent pricing and instant cart management.
+          Explore hand-picked items with transparent pricing and instant cart management.
         </p>
         <div className="d-flex flex-wrap gap-2">
           <Button as={Link} to="/browse" variant="primary">
@@ -100,7 +99,7 @@ function HomeView({ products, loading, error, onRetry, onAddToCart }) {
       <section>
         <div className="mb-3">
           <h2 className="h3 fw-bold mb-1">Shop by Category</h2>
-          <p className="text-muted small mb-0">Jump straight into a department</p>
+          <p className="text-muted small mb-0">Jump into a department</p>
         </div>
 
         <Row xs={2} md={3} lg={6} className="g-3">
