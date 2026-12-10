@@ -5,10 +5,12 @@
  */
 
 import { useEffect, useState } from 'react';
+import { Alert, Button, Container } from 'react-bootstrap';
 import { Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import AboutModal from './components/AboutModal';
 import Footer from './components/Footer';
 import Header from './components/Header';
+import LoadingSpinner from './components/LoadingSpinner';
 import ToastAlerts from './components/ToastAlerts';
 import BrowseView from './views/BrowseView';
 import CartView from './views/CartView';
@@ -50,7 +52,6 @@ function App() {
 
   useEffect(() => {
     async function fetchProducts() {
-
       // Set loading to true and clear any previous errors
       setLoading(true);
       setError(null);
@@ -143,6 +144,31 @@ function App() {
     setFetchAttempt((count) => count + 1);
   }
 
+  function renderCatalogView(view) {
+    if (loading) {
+      return (
+        <Container className="py-5">
+          <LoadingSpinner message="Loading products..." />
+        </Container>
+      );
+    }
+
+    if (error) {
+      return (
+        <Container className="py-5">
+          <Alert variant="danger" className="d-flex align-items-center justify-content-between">
+            <span>Unable to load products: {error}</span>
+            <Button variant="outline-danger" size="sm" onClick={handleRetryFetch}>
+              Retry
+            </Button>
+          </Alert>
+        </Container>
+      );
+    }
+
+    return view;
+  }
+
   const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
 
   return (
@@ -153,39 +179,21 @@ function App() {
         <Routes>
           <Route
             path="/"
-            element={
-              <HomeView
-                products={products}
-                loading={loading}
-                error={error}
-                onRetry={handleRetryFetch}
-                onAddToCart={handleAddToCart}
-              />
-            }
+            element={renderCatalogView(
+              <HomeView products={products} onAddToCart={handleAddToCart} />,
+            )}
           />
           <Route
             path="/browse"
-            element={
-              <BrowseView
-                products={products}
-                loading={loading}
-                error={error}
-                onRetry={handleRetryFetch}
-                onAddToCart={handleAddToCart}
-              />
-            }
+            element={renderCatalogView(
+              <BrowseView products={products} onAddToCart={handleAddToCart} />,
+            )}
           />
           <Route
             path="/product/:id"
-            element={
-              <ProductView
-                products={products}
-                loading={loading}
-                error={error}
-                onRetry={handleRetryFetch}
-                onAddToCart={handleAddToCart}
-              />
-            }
+            element={renderCatalogView(
+              <ProductView products={products} onAddToCart={handleAddToCart} />,
+            )}
           />
           <Route
             path="/cart"

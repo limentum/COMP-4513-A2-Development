@@ -8,7 +8,6 @@ import { useState } from 'react';
 import { Alert, Button, Col, Container, Form, Row } from 'react-bootstrap';
 import { useSearchParams } from 'react-router-dom';
 import FilterSidebar from '../components/FilterSidebar';
-import LoadingSpinner from '../components/LoadingSpinner';
 import PaginationBar from '../components/PaginationBar';
 import ProductCard from '../components/ProductCard';
 
@@ -28,19 +27,16 @@ const DEFAULT_FILTERS = {
  * Browse products view.
  * @param {object} props
  * @param {Array<object>} props.products - Full fetched product list.
- * @param {boolean} props.loading - Whether products are currently loading.
- * @param {string|null} props.error - Error message if fetch failed.
- * @param {() => void} props.onRetry - Retries the product fetch.
  * @param {(product: object, quantity: number) => void} props.onAddToCart - Adds an item to cart.
  */
-function BrowseView({ products, loading, error, onRetry, onAddToCart }) {
+function BrowseView({ products, onAddToCart }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialCategory = searchParams.get('category');
 
-  const [filters, setFilters] = useState(() => ({
+  const [filters, setFilters] = useState({
     ...DEFAULT_FILTERS,
     selectedCategories: initialCategory ? [initialCategory] : [],
-  }));
+  });
   const [sortBy, setSortBy] = useState('title');
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -61,13 +57,6 @@ function BrowseView({ products, loading, error, onRetry, onAddToCart }) {
     }
   };
 
-  let activeFilterCount = 0;
-  if (filters.nameQuery.trim()) activeFilterCount += 1;
-  activeFilterCount += filters.selectedCategories.length;
-  activeFilterCount += filters.selectedRatings.length;
-  if (filters.priceUnderEnabled && filters.priceUnderValue !== '') activeFilterCount += 1;
-  if (filters.priceOverEnabled && filters.priceOverValue !== '') activeFilterCount += 1;
-
   const query = filters.nameQuery.trim().toLowerCase();
   const hasUnder =
     filters.priceUnderEnabled &&
@@ -80,6 +69,13 @@ function BrowseView({ products, loading, error, onRetry, onAddToCart }) {
     filters.priceOverValue !== '' &&
     !Number.isNaN(Number(filters.priceOverValue));
   const minPrice = hasOver ? Number(filters.priceOverValue) : null;
+
+  let activeFilterCount = 0;
+  if (query) activeFilterCount += 1;
+  activeFilterCount += filters.selectedCategories.length;
+  activeFilterCount += filters.selectedRatings.length;
+  if (maxPrice !== null) activeFilterCount += 1;
+  if (minPrice !== null) activeFilterCount += 1;
 
   const filteredProducts = products.filter((product) => {
     if (query && !product.title.toLowerCase().includes(query)) {
@@ -130,28 +126,7 @@ function BrowseView({ products, loading, error, onRetry, onAddToCart }) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  if (loading) {
-    return (
-      <Container className="py-5">
-        <LoadingSpinner message="Loading products..." />
-      </Container>
-    );
-  }
-
-  if (error) {
-    return (
-      <Container className="py-5">
-        <Alert variant="danger" className="d-flex align-items-center justify-content-between">
-          <span>Unable to load products: {error}</span>
-          <Button variant="outline-danger" size="sm" onClick={onRetry}>
-            Retry
-          </Button>
-        </Alert>
-      </Container>
-    );
-  }
-
-  const startItem = sortedProducts.length === 0 ? 0 : (safePage - 1) * ITEMS_PER_PAGE + 1;
+  const startItem = sortedProducts.length === 0 ? 0 : startIndex + 1;
   const endItem = Math.min(safePage * ITEMS_PER_PAGE, sortedProducts.length);
 
   return (

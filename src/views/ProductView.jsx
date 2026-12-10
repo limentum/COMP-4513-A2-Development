@@ -20,7 +20,6 @@ import {
   Tabs,
 } from 'react-bootstrap';
 import { Link, useParams } from 'react-router-dom';
-import LoadingSpinner from '../components/LoadingSpinner';
 import StarRating from '../components/StarRating';
 import { formatCategoryName, formatCurrency, formatReviewDate } from '../utils/formatters';
 
@@ -28,39 +27,15 @@ import { formatCategoryName, formatCurrency, formatReviewDate } from '../utils/f
  * Single product detail view.
  * @param {object} props
  * @param {Array<object>} props.products - Full fetched product list.
- * @param {boolean} props.loading - Whether products are currently loading.
- * @param {string|null} props.error - Error message if fetch failed.
- * @param {() => void} props.onRetry - Retries the product fetch.
  * @param {(product: object, quantity: number) => void} props.onAddToCart - Adds items to cart.
  */
-function ProductView({ products, loading, error, onRetry, onAddToCart }) {
+function ProductView({ products, onAddToCart }) {
   const { id } = useParams();
   const product = products.find((item) => item.id === Number(id));
 
   const [selectedImage, setSelectedImage] = useState('');
   const [quantity, setQuantity] = useState(1);
   const [showImageModal, setShowImageModal] = useState(false);
-
-  if (loading) {
-    return (
-      <Container className="py-5">
-        <LoadingSpinner message="Loading product details..." />
-      </Container>
-    );
-  }
-
-  if (error) {
-    return (
-      <Container className="py-5">
-        <Alert variant="danger" className="d-flex align-items-center justify-content-between">
-          <span>Unable to load product: {error}</span>
-          <Button variant="outline-danger" size="sm" onClick={onRetry}>
-            Retry
-          </Button>
-        </Alert>
-      </Container>
-    );
-  }
 
   if (!product) {
     return (
@@ -86,8 +61,7 @@ function ProductView({ products, loading, error, onRetry, onAddToCart }) {
 
   const handleAddSubmit = (e) => {
     e.preventDefault();
-    const safeQuantity = Math.max(1, Math.floor(Number(quantity) || 1));
-    onAddToCart(product, safeQuantity);
+    onAddToCart(product, quantity);
   };
 
   return (
@@ -104,21 +78,14 @@ function ProductView({ products, loading, error, onRetry, onAddToCart }) {
 
       <Row className="g-4 align-items-start mb-5">
         <Col md={6}>
-          <div
-            className="product-detail-img-wrap bg-light border rounded d-flex align-items-center justify-content-center p-3"
-            role="button"
-            tabIndex={0}
+          <button
+            type="button"
+            className="product-detail-img-wrap w-100 bg-light border rounded d-flex align-items-center justify-content-center p-3"
             onClick={() => setShowImageModal(true)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                setShowImageModal(true);
-              }
-            }}
             aria-label={`View full-size image of ${product.title}`}
           >
             <img src={displayImage} alt={product.title} className="product-detail-img" />
-          </div>
+          </button>
           <div className="small text-muted text-center mt-1">Click image to enlarge</div>
 
           {product.images?.length > 1 && (

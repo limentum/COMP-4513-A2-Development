@@ -4,9 +4,8 @@
  * and category shortcuts into the Browse catalog.
  */
 
-import { Alert, Button, Card, Col, Container, Row } from 'react-bootstrap';
+import { Button, Card, Col, Container, Row } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
-import LoadingSpinner from '../components/LoadingSpinner';
 import ProductCard from '../components/ProductCard';
 import { formatCategoryName } from '../utils/formatters';
 
@@ -14,48 +13,24 @@ import { formatCategoryName } from '../utils/formatters';
  * Home landing page view.
  * @param {object} props
  * @param {Array<object>} props.products - Full fetched product list.
- * @param {boolean} props.loading - Whether products are currently loading.
- * @param {string|null} props.error - Error message if product fetch failed.
- * @param {() => void} props.onRetry - Retries the product fetch on error.
  * @param {(product: object, quantity: number) => void} props.onAddToCart - Adds an item to cart.
  */
-function HomeView({ products, loading, error, onRetry, onAddToCart }) {
+function HomeView({ products, onAddToCart }) {
   const featuredProducts = [...products].sort((a, b) => b.rating - a.rating).slice(0, 4);
 
-  const categoryMap = new Map();
+  const categoriesBySlug = {};
   products.forEach((product) => {
-    if (!categoryMap.has(product.category)) {
-      categoryMap.set(product.category, {
+    if (!categoriesBySlug[product.category]) {
+      categoriesBySlug[product.category] = {
         slug: product.category,
         thumbnail: product.thumbnail,
         count: 1,
-      });
+      };
     } else {
-      categoryMap.get(product.category).count += 1;
+      categoriesBySlug[product.category].count += 1;
     }
   });
-  const categoryHighlights = Array.from(categoryMap.values()).slice(0, 6);
-
-  if (loading) {
-    return (
-      <Container className="py-5">
-        <LoadingSpinner message="Loading storefront catalog..." />
-      </Container>
-    );
-  }
-
-  if (error) {
-    return (
-      <Container className="py-5">
-        <Alert variant="danger" className="d-flex align-items-center justify-content-between">
-          <span>Unable to load products: {error}</span>
-          <Button variant="outline-danger" size="sm" onClick={onRetry}>
-            Retry
-          </Button>
-        </Alert>
-      </Container>
-    );
-  }
+  const categoryHighlights = Object.values(categoriesBySlug).slice(0, 6);
 
   return (
     <Container className="py-4 py-md-5">
