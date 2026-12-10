@@ -12,7 +12,7 @@ import StarRating from './StarRating';
  * @param {object} props
  * @param {string[]} props.categories - Sorted list of unique category slugs.
  * @param {object} props.filters - Current filter state values.
- * @param {(patch: object) => void} props.onFilterChange - Updates one or more filter feilds.
+ * @param {(patch: object) => void} props.onFilterChange - Updates one or more filter fields.
  * @param {() => void} props.onClearFilters - Resets all filters to defaults.
  * @param {number} props.activeFilterCount - Number of active filter criteria.
  */
@@ -23,22 +23,13 @@ function FilterSidebar({
   onClearFilters,
   activeFilterCount,
 }) {
-  /* Toggle category filter */
-  const handleToggleCategory = (slug) => {
-    const exists = filters.selectedCategories.includes(slug);
-    const nextCategories = exists
-      ? filters.selectedCategories.filter((item) => item !== slug)
-      : [...filters.selectedCategories, slug];
-    onFilterChange({ selectedCategories: nextCategories });
-  };
-
-  /* Toggle rating filter */
-  const handleToggleRating = (stars) => {
-    const exists = filters.selectedRatings.includes(stars);
-    const nextRatings = exists
-      ? filters.selectedRatings.filter((item) => item !== stars)
-      : [...filters.selectedRatings, stars];
-    onFilterChange({ selectedRatings: nextRatings });
+  /* Toggle a category or rating item in its filter array */
+  const toggleFilterItem = (key, value) => {
+    const current = filters[key];
+    const next = current.includes(value)
+      ? current.filter((item) => item !== value)
+      : [...current, value];
+    onFilterChange({ [key]: next });
   };
 
   /* Handle price filter */
@@ -110,7 +101,7 @@ function FilterSidebar({
                   id={`filter-cat-${slug}`}
                   type="checkbox"
                   checked={checked}
-                  onChange={() => handleToggleCategory(slug)}
+                  onChange={() => toggleFilterItem('selectedCategories', slug)}
                   className="mb-1"
                   label={
                     <span
@@ -146,7 +137,7 @@ function FilterSidebar({
                   id={`filter-rating-${stars}`}
                   type="checkbox"
                   checked={checked}
-                  onChange={() => handleToggleRating(stars)}
+                  onChange={() => toggleFilterItem('selectedRatings', stars)}
                   className="mb-2 d-flex align-items-center gap-2"
                   label={
                     <span
