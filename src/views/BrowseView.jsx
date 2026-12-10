@@ -175,7 +175,7 @@ function BrowseView({ products, loading, error, onRetry, onAddToCart }) {
         </Col>
 
         <Col lg={9}>
-          <div className="bg-white border rounded-3 p-3 mb-4 shadow-sm d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <div className="bg-light border rounded p-3 mb-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
             <div className="d-flex flex-wrap align-items-center gap-3">
               <span className="small text-muted fw-medium">
                 {sortedProducts.length === 0
@@ -212,7 +212,7 @@ function BrowseView({ products, loading, error, onRetry, onAddToCart }) {
           </div>
 
           {sortedProducts.length === 0 ? (
-            <Alert variant="light" className="border text-center py-5 shadow-sm">
+            <Alert variant="light" className="border text-center py-5">
               <h2 className="h5 fw-bold mb-2">No matching products found</h2>
               <p className="text-muted mb-3">
                 None of the products match your current combination of filters.
@@ -223,7 +223,7 @@ function BrowseView({ products, loading, error, onRetry, onAddToCart }) {
             </Alert>
           ) : (
             <>
-              <Row xs={1} sm={2} xl={3} className="g-4">
+              <Row xs={1} sm={2} xl={3} className="g-3">
                 {pagedProducts.map((product) => (
                   <Col key={product.id}>
                     <ProductCard product={product} onAddToCart={onAddToCart} />

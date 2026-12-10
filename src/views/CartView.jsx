@@ -47,7 +47,7 @@ function CartView({ cartItems, onUpdateQuantity, onRemoveItem, onCheckout }) {
     <Container className="py-4">
       <h1 className="h2 fw-bold mb-4">Shopping Cart</h1>
 
-      <Card className="border shadow-sm mb-4">
+      <Card className="mb-4">
         <Card.Body className="p-3 p-md-4">
           {isEmpty ? (
             <Alert variant="info" className="mb-0 d-flex flex-wrap align-items-center justify-content-between gap-3">
@@ -89,7 +89,7 @@ function CartView({ cartItems, onUpdateQuantity, onRemoveItem, onCheckout }) {
                     <td>
                       <div className="d-flex align-items-center gap-3">
                         <Link to={`/product/${item.id}`} className="flex-shrink-0">
-                          <img src={item.thumbnail} alt={item.title} className="cart-thumb border" />
+                          <img src={item.thumbnail} alt={item.title} className="cart-thumb bg-light border rounded p-1" />
                         </Link>
                         <Link
                           to={`/product/${item.id}`}
@@ -137,7 +137,7 @@ function CartView({ cartItems, onUpdateQuantity, onRemoveItem, onCheckout }) {
 
       <Row className="g-4">
         <Col md={6}>
-          <Card className="border shadow-sm h-100">
+          <Card className="h-100">
             <Card.Body className="p-4">
               <h2 className="h5 fw-bold mb-3">Shipping</h2>
 
@@ -183,7 +183,7 @@ function CartView({ cartItems, onUpdateQuantity, onRemoveItem, onCheckout }) {
         </Col>
 
         <Col md={6}>
-          <Card className="border shadow-sm h-100">
+          <Card className="h-100">
             <Card.Body className="p-4 d-flex flex-column">
               <h2 className="h5 fw-bold mb-3">Summary</h2>
 
@@ -217,8 +217,7 @@ function CartView({ cartItems, onUpdateQuantity, onRemoveItem, onCheckout }) {
 
               <Button
                 variant="primary"
-                size="lg"
-                className="mt-auto w-100 fw-semibold"
+                className="mt-auto w-100"
                 disabled={isEmpty}
                 onClick={onCheckout}
               >
