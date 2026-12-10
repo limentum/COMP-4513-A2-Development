@@ -113,7 +113,7 @@ function FilterSidebar({
                   className="mb-1"
                   label={
                     <span
-                      className={`filter-checkbox-label small ${checked ? 'fw-bold text-primary' : 'text-body'
+                      className={`small ${checked ? 'fw-bold text-primary' : 'text-body'
                         }`}
                     >
                       {formatCategoryName(slug)}
@@ -149,7 +149,7 @@ function FilterSidebar({
                   className="mb-2 d-flex align-items-center gap-2"
                   label={
                     <span
-                      className={`filter-checkbox-label d-inline-flex align-items-center gap-2 ${checked ? 'fw-bold text-primary' : ''
+                      className={`d-inline-flex align-items-center gap-2 ${checked ? 'fw-bold text-primary' : ''
                         }`}
                     >
                       <StarRating rating={stars} size={15} />
@@ -184,7 +184,7 @@ function FilterSidebar({
                 onChange={(e) => onFilterChange({ priceUnderEnabled: e.target.checked })}
                 label={
                   <span
-                    className={`filter-checkbox-label small ${filters.priceUnderEnabled ? 'fw-bold text-primary' : ''
+                    className={`small ${filters.priceUnderEnabled ? 'fw-bold text-primary' : ''
                       }`}
                   >
                     Under
@@ -213,7 +213,7 @@ function FilterSidebar({
                 onChange={(e) => onFilterChange({ priceOverEnabled: e.target.checked })}
                 label={
                   <span
-                    className={`filter-checkbox-label small ${filters.priceOverEnabled ? 'fw-bold text-primary' : ''
+                    className={`small ${filters.priceOverEnabled ? 'fw-bold text-primary' : ''
                       }`}
                   >
                     Over
