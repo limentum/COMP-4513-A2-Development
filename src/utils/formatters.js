@@ -25,7 +25,7 @@ export function formatCategoryName(slug) {
 
   return slug
     .split('-')
-    .filter(Boolean)
+    .filter((word) => word !== '')
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ');
 }

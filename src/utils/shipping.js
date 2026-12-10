@@ -54,9 +54,15 @@ export function calculateCartSummary(cartItems, shippingMethod, destination) {
 
   // Check if the merchandise subtotal is greater than $500
   const isFreeShipping = merchandise > FREE_SHIPPING_THRESHOLD;
-  const shipping = isFreeShipping
-    ? 0
-    : (SHIPPING_RATES[shippingMethod]?.[destination] ?? 10);
+  let shipping = 0;
+  if (!isFreeShipping) {
+    const methodRates = SHIPPING_RATES[shippingMethod];
+    if (methodRates && methodRates[destination] !== undefined) {
+      shipping = methodRates[destination];
+    } else {
+      shipping = 10;
+    }
+  }
   const tax = destination === 'Canada' ? merchandise * 0.05 : 0;
   const total = merchandise + shipping + tax;
 
