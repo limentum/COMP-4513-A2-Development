@@ -1,6 +1,6 @@
 /**
  * @file FilterSidebar.jsx
- * Collapsible accordion sidebar for additive (AND) filtering by name, category, rating, and price.
+ * Collapsible accordion sidebar for filtering by name, category, rating, and price.
  */
 
 import { Accordion, Button, Form, InputGroup } from 'react-bootstrap';
@@ -8,11 +8,11 @@ import { formatCategoryName } from '../utils/formatters';
 import StarRating from './StarRating';
 
 /**
- * Filter sidebar component for Browse view.
+ * Filter sidebar component
  * @param {object} props
  * @param {string[]} props.categories - Sorted list of unique category slugs.
  * @param {object} props.filters - Current filter state values.
- * @param {(patch: object) => void} props.onFilterChange - Updates one or more filter fields.
+ * @param {(patch: object) => void} props.onFilterChange - Updates one or more filter feilds.
  * @param {() => void} props.onClearFilters - Resets all filters to defaults.
  * @param {number} props.activeFilterCount - Number of active filter criteria.
  */
@@ -49,6 +49,7 @@ function FilterSidebar({
     });
   };
 
+  // Render the filter sidebar
   return (
     <aside className="filter-sidebar-sticky bg-white border rounded-3 p-3 shadow-sm">
       <div className="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
