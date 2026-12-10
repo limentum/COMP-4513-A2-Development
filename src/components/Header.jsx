@@ -15,17 +15,10 @@ import { Link, NavLink } from 'react-router-dom';
  */
 function Header({ cartCount, onOpenAbout }) {
   return (
-    <Navbar expand="md" variant="dark" sticky="top" className="app-navbar py-2">
+    <Navbar expand="md" bg="dark" variant="dark">
       <Container>
-        <Navbar.Brand as={Link} to="/" className="fw-bold d-flex align-items-center gap-2">
-          <span
-            className="d-inline-flex align-items-center justify-content-center rounded bg-primary text-white fw-bold"
-            style={{ width: 30, height: 30, fontSize: '0.9rem' }}
-            aria-hidden="true"
-          >
-            N
-          </span>
-          <span>Northstar Goods</span>
+        <Navbar.Brand as={Link} to="/" className="fw-semibold">
+          Northstar Goods
         </Navbar.Brand>
 
         <div className="d-flex align-items-center gap-2 order-md-3">
@@ -46,7 +39,7 @@ function Header({ cartCount, onOpenAbout }) {
         </div>
 
         <Navbar.Collapse id="main-navbar-nav" className="order-md-2">
-          <Nav className="mx-md-auto gap-md-2">
+          <Nav className="me-auto">
             <Nav.Link as={NavLink} to="/" end>
               Home
             </Nav.Link>
