@@ -47,7 +47,6 @@ function ProductCard({ product, onAddToCart, featured = false }) {
           <StarRating rating={product.rating} showValue size={15} />
         </div>
 
-        /* Add to cart button */
         <div className="mt-auto d-flex align-items-center justify-content-between pt-2 border-top">
           <span className="fs-5 fw-bold text-dark">{formatCurrency(product.price)}</span>
           <Button
